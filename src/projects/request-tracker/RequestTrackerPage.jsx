@@ -1,12 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import StatCard from '../../shared/components/StatCard'
+import { fetchJson } from '../../shared/api'
 
 const REFRESH_INTERVAL = 15000
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
-
-function apiUrl(path) {
-  return `${API_BASE_URL}${path}`
-}
 
 function formatLocation(location) {
   if (!location) return 'Unknown'
@@ -22,37 +19,7 @@ function formatTime(value) {
   }
 }
 
-function StatCard({ title, value }) {
-  return (
-    <div className="stat-card">
-      <h3>{title}</h3>
-      <p>{value}</p>
-    </div>
-  )
-}
-
-function HomePage() {
-  return (
-    <main className="container">
-      <header className="header">
-        <h1>Mindful Engineer Projects</h1>
-        <p>Use this as your portfolio home and add more project routes over time.</p>
-      </header>
-
-      <section className="projects-grid">
-        <article className="project-card">
-          <h2>Request Tracker</h2>
-          <p>See day/week/month request volume and recent visitors by location.</p>
-          <Link className="project-link" to="/request-tracker">
-            Open Request Tracker
-          </Link>
-        </article>
-      </section>
-    </main>
-  )
-}
-
-function RequestTrackerPage() {
+export default function RequestTrackerPage() {
   const [stats, setStats] = useState({ day: 0, week: 0, month: 0, total: 0 })
   const [requests, setRequests] = useState([])
   const [loading, setLoading] = useState(true)
@@ -61,19 +28,10 @@ function RequestTrackerPage() {
   async function fetchData() {
     try {
       setError('')
-
-      const [statsResponse, requestsResponse] = await Promise.all([
-        fetch(apiUrl('/api/stats')),
-        fetch(apiUrl('/api/requests?limit=100')),
+      const [statsData, requestsData] = await Promise.all([
+        fetchJson('/api/stats'),
+        fetchJson('/api/requests?limit=100'),
       ])
-
-      if (!statsResponse.ok || !requestsResponse.ok) {
-        throw new Error('Failed to fetch tracker data')
-      }
-
-      const statsData = await statsResponse.json()
-      const requestsData = await requestsResponse.json()
-
       setStats(statsData)
       setRequests(requestsData.items || [])
     } catch (err) {
@@ -94,8 +52,8 @@ function RequestTrackerPage() {
   return (
     <main className="container">
       <header className="header">
-        <h1>MindfulEngineer Request Tracker</h1>
-        <p>Live requests on your deployed domain, with timestamp and source location.</p>
+        <h1>Request Tracker</h1>
+        <p>Live incoming requests with source location and timestamp.</p>
         <p className="inline-link-row">
           <Link to="/">← Back to projects home</Link>
         </p>
@@ -144,37 +102,5 @@ function RequestTrackerPage() {
         </div>
       </section>
     </main>
-  )
-}
-
-export default function App() {
-  const location = useLocation()
-  const collectedPathsRef = useRef(new Set())
-
-  useEffect(() => {
-    const path = location.pathname
-    if (collectedPathsRef.current.has(path)) {
-      return
-    }
-
-    collectedPathsRef.current.add(path)
-
-    fetch(apiUrl('/api/collect'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        method: 'GET',
-        path,
-      }),
-      keepalive: true,
-    }).catch(() => {})
-  }, [location.pathname])
-
-  return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/request-tracker" element={<RequestTrackerPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
   )
 }

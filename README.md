@@ -15,6 +15,7 @@ The app now acts like a portfolio shell with routes:
 
 - `/` -> projects home page
 - `/request-tracker` -> request tracker dashboard
+- `/cost-tracker` -> AWS cost tracker dashboard
 
 You can add more project pages as new routes in `src/App.jsx`, so one domain can show many sub-projects.
 
@@ -32,6 +33,28 @@ Dashboard reads:
 
 - `GET /api/stats` (day/week/month/total)
 - `GET /api/requests` (recent live activity)
+- `GET /api/costs` (daily/monthly cost summary + service-wise current month cost)
+
+## Frontend folder structure
+
+```text
+src/
+  app/
+    App.jsx
+  projects/
+    home/
+      HomePage.jsx
+    request-tracker/
+      RequestTrackerPage.jsx
+    cost-tracker/
+      CostTrackerPage.jsx
+  shared/
+    api.js
+    components/
+      StatCard.jsx
+  main.jsx
+  styles.css
+```
 
 ## GitHub deployment flow
 
@@ -161,9 +184,11 @@ Create A/AAAA alias records:
 - `POST /api/collect`
 - `GET /api/stats`
 - `GET /api/requests?limit=100`
+- `GET /api/costs`
 - `GET /api/health`
 
 ## Notes
 
 - IP geolocation is approximate and can be affected by VPN/proxy/ISP routing.
+- Cost data comes from AWS Cost Explorer and is service-level billing data, not per individual resource IDs.
 - If you expect very high traffic, add CloudFront in front of Lambda URL or move API to API Gateway for rate limiting controls.

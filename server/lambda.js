@@ -1,4 +1,5 @@
 import geoip from 'geoip-lite'
+import { CostExplorerClient, GetCostAndUsageCommand } from '@aws-sdk/client-cost-explorer'
 import {
   BatchGetItemCommand,
   DynamoDBClient,
@@ -10,6 +11,7 @@ import {
 import { marshall, unmarshall } from '@aws-sdk/util-dynamodb'
 
 const dynamo = new DynamoDBClient({})
+const costExplorer = new CostExplorerClient({ region: 'us-east-1' })
 const tableName = process.env.TABLE_NAME
 const allowedOriginsRaw = process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || '*'
 const maxRecentLimit = 200
@@ -104,6 +106,112 @@ function dayKey(date) {
 
 function monthKey(date) {
   return date.toISOString().slice(0, 7)
+}
+
+function dateKey(date) {
+  return date.toISOString().slice(0, 10)
+}
+
+function startOfUtcDay(dateInput) {
+  return new Date(Date.UTC(dateInput.getUTCFullYear(), dateInput.getUTCMonth(), dateInput.getUTCDate()))
+}
+
+function addDays(dateInput, days) {
+  const date = new Date(dateInput)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date
+}
+
+function startOfUtcMonth(dateInput) {
+  return new Date(Date.UTC(dateInput.getUTCFullYear(), dateInput.getUTCMonth(), 1))
+}
+
+function toNumber(amount) {
+  return Number.parseFloat(amount || '0') || 0
+}
+
+async function getCostAndUsage({ start, end, granularity, groupBy }) {
+  return costExplorer.send(
+    new GetCostAndUsageCommand({
+      TimePeriod: {
+        Start: start,
+        End: end,
+      },
+      Granularity: granularity,
+      Metrics: ['UnblendedCost'],
+      GroupBy: groupBy,
+    })
+  )
+}
+
+async function getCostSummary() {
+  const now = new Date()
+  const todayStart = startOfUtcDay(now)
+  const tomorrowStart = addDays(todayStart, 1)
+  const yesterdayStart = addDays(todayStart, -1)
+  const thirtyDaysAgo = addDays(todayStart, -29)
+  const thisMonthStart = startOfUtcMonth(now)
+  const previousMonthStart = new Date(Date.UTC(thisMonthStart.getUTCFullYear(), thisMonthStart.getUTCMonth() - 1, 1))
+
+  const [dailyResponse, serviceResponse, previousMonthResponse] = await Promise.all([
+    getCostAndUsage({
+      start: dateKey(thirtyDaysAgo),
+      end: dateKey(tomorrowStart),
+      granularity: 'DAILY',
+    }),
+    getCostAndUsage({
+      start: dateKey(thisMonthStart),
+      end: dateKey(tomorrowStart),
+      granularity: 'MONTHLY',
+      groupBy: [{ Type: 'DIMENSION', Key: 'SERVICE' }],
+    }),
+    getCostAndUsage({
+      start: dateKey(previousMonthStart),
+      end: dateKey(thisMonthStart),
+      granularity: 'MONTHLY',
+    }),
+  ])
+
+  const dailyTrend = (dailyResponse.ResultsByTime || []).map((entry) => ({
+    date: entry.TimePeriod?.Start,
+    cost: toNumber(entry.Total?.UnblendedCost?.Amount),
+  }))
+
+  const summaryByDate = new Map(dailyTrend.map((entry) => [entry.date, entry.cost]))
+  const today = summaryByDate.get(dateKey(todayStart)) || 0
+  const yesterday = summaryByDate.get(dateKey(yesterdayStart)) || 0
+  const monthToDate = dailyTrend
+    .filter((entry) => entry.date >= dateKey(thisMonthStart))
+    .reduce((acc, entry) => acc + entry.cost, 0)
+  const total30Days = dailyTrend.reduce((acc, entry) => acc + entry.cost, 0)
+
+  const previousMonth = toNumber(
+    previousMonthResponse.ResultsByTime?.[0]?.Total?.UnblendedCost?.Amount
+  )
+
+  const serviceGroups = serviceResponse.ResultsByTime?.[0]?.Groups || []
+  const servicesCurrentMonth = serviceGroups
+    .map((group) => ({
+      service: group.Keys?.[0] || 'Unknown',
+      cost: toNumber(group.Metrics?.UnblendedCost?.Amount),
+    }))
+    .sort((a, b) => b.cost - a.cost)
+
+  const currency = dailyResponse.ResultsByTime?.[0]?.Total?.UnblendedCost?.Unit || 'USD'
+
+  return {
+    currency,
+    summary: {
+      today,
+      yesterday,
+      monthToDate,
+      previousMonth,
+      total30Days,
+    },
+    dailyTrend,
+    servicesCurrentMonth,
+    generatedAt: now.toISOString(),
+  }
 }
 
 function isoWeekKey(dateInput) {
@@ -260,6 +368,11 @@ export const handler = async (event) => {
       const limit = Number(event.queryStringParameters?.limit || 100)
       const items = await getRecentRequests(limit)
       return jsonResponse(200, { items }, origin)
+    }
+
+    if (method === 'GET' && path === '/api/costs') {
+      const costs = await getCostSummary()
+      return jsonResponse(200, costs, origin)
     }
 
     return jsonResponse(404, { message: 'Not found' }, origin)

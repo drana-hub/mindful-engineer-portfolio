@@ -54,6 +54,10 @@ Resources:
                 - dynamodb:Query
                 - dynamodb:UpdateItem
               Resource: !GetAtt RequestTrackerTable.Arn
+            - Effect: Allow
+              Action:
+                - ce:GetCostAndUsage
+              Resource: '*'
       FunctionUrlConfig:
         AuthType: NONE
         InvokeMode: BUFFERED

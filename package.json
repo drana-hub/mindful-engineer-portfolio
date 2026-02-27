@@ -12,6 +12,7 @@
     "sam:logs": "sam logs -n RequestTrackerFunction --stack-name request-tracker --tail"
   },
   "dependencies": {
+    "@aws-sdk/client-cost-explorer": "^3.883.0",
     "@aws-sdk/client-dynamodb": "^3.883.0",
     "@aws-sdk/util-dynamodb": "^3.883.0",
     "geoip-lite": "^1.4.10",
