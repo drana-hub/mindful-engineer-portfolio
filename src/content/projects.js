@@ -36,6 +36,32 @@ export const projects = [
     },
   },
   {
+    slug: 'request-tracker',
+    title: 'Request tracker',
+    pitch: 'Live, low-cost request analytics for this domain.',
+    problem:
+      'Tracks visits to mindful-engineer.in with IP-based location and day/week/month counts. Event-driven and serverless: a Lambda collector writes to DynamoDB (30-day TTL) with pre-aggregated counters for cheap reads.',
+    stack: ['AWS Lambda', 'DynamoDB', 'Function URL', 'React'],
+    status: 'Live',
+    links: {
+      live: '/request-tracker',
+      repo: 'https://github.com/drana-hub/mindful-engineer-portfolio',
+    },
+  },
+  {
+    slug: 'cost-tracker',
+    title: 'Cost tracker',
+    pitch: 'AWS spend for this project, at a glance.',
+    problem:
+      'A dashboard over AWS Cost Explorer showing daily and service-level spend for the resources behind this site — the observability and cost-awareness side of running serverless infrastructure.',
+    stack: ['AWS Cost Explorer', 'Lambda', 'React'],
+    status: 'Live',
+    links: {
+      live: '/cost-tracker',
+      repo: 'https://github.com/drana-hub/mindful-engineer-portfolio',
+    },
+  },
+  {
     slug: 'mindful-engineer',
     title: 'mindful-engineer.in',
     pitch: 'This site — portfolio and technical blog.',

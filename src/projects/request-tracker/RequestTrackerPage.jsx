@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import StatCard from '../../shared/components/StatCard'
+import DashboardShell from '../../shared/components/DashboardShell'
 import { fetchJson } from '../../shared/api'
+import { useDocumentMeta } from '../../shared/useDocumentMeta'
 
 const REFRESH_INTERVAL = 15000
 
@@ -20,10 +21,17 @@ function formatTime(value) {
 }
 
 export default function RequestTrackerPage() {
+  useDocumentMeta({
+    title: 'Request tracker — Divyansh Rana',
+    description:
+      'A live, low-cost request analytics dashboard: visit counts and IP-based location, served by AWS Lambda + DynamoDB.',
+  })
+
   const [stats, setStats] = useState({ day: 0, week: 0, month: 0, total: 0 })
   const [requests, setRequests] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [updatedAt, setUpdatedAt] = useState('')
 
   async function fetchData() {
     try {
@@ -34,6 +42,7 @@ export default function RequestTrackerPage() {
       ])
       setStats(statsData)
       setRequests(requestsData.items || [])
+      setUpdatedAt(new Date().toLocaleTimeString())
     } catch (err) {
       setError(err.message || 'Something went wrong')
     } finally {
@@ -50,57 +59,73 @@ export default function RequestTrackerPage() {
   const rows = useMemo(() => requests.slice(0, 100), [requests])
 
   return (
-    <main className="container">
-      <header className="header">
-        <h1>Request Tracker</h1>
-        <p>Live incoming requests with source location and timestamp.</p>
-        <p className="inline-link-row">
-          <Link to="/">← Back to projects home</Link>
+    <DashboardShell
+      index="live project · request tracker"
+      title="Request tracker"
+      description="Live incoming requests to this domain with source location and timestamp. Events are collected by an AWS Lambda function and stored in DynamoDB with a 30-day TTL; counters are pre-aggregated for cheap reads."
+      live
+      updatedAt={updatedAt}
+    >
+      {error && (
+        <p className="mb-6 rounded-md border border-warm/40 bg-warm/10 px-4 py-3 font-mono text-sm text-warm">
+          {error}
         </p>
-      </header>
+      )}
 
-      {loading && <p className="status">Loading data...</p>}
-      {error && <p className="status error">{error}</p>}
-
-      <section className="stats-grid">
+      <section aria-label="Request counts" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard title="Today" value={stats.day} />
-        <StatCard title="This Week" value={stats.week} />
-        <StatCard title="This Month" value={stats.month} />
+        <StatCard title="This week" value={stats.week} />
+        <StatCard title="This month" value={stats.month} />
         <StatCard title="Total" value={stats.total} />
       </section>
 
-      <section className="table-section">
-        <h2>Recent Requests</h2>
-        <div className="table-wrap">
-          <table>
+      <section className="mt-12" aria-label="Recent requests">
+        <h2 className="label-mono mb-4 text-muted">recent requests</h2>
+        <div className="overflow-x-auto rounded-lg border border-line">
+          <table className="w-full border-collapse text-sm">
             <thead>
-              <tr>
-                <th>Time</th>
-                <th>IP</th>
-                <th>Location</th>
-                <th>Path</th>
-                <th>Method</th>
+              <tr className="border-b border-line bg-surface">
+                {['Time', 'IP', 'Location', 'Path', 'Method'].map((h) => (
+                  <th
+                    key={h}
+                    className="px-4 py-3 text-left font-mono text-xs font-medium uppercase tracking-wider text-muted"
+                  >
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {rows.length === 0 && (
+              {loading && rows.length === 0 && (
                 <tr>
-                  <td colSpan="5" className="empty">No request data yet.</td>
+                  <td colSpan={5} className="px-4 py-8 text-center font-mono text-sm text-faint">
+                    Loading data…
+                  </td>
+                </tr>
+              )}
+              {!loading && rows.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-4 py-8 text-center font-mono text-sm text-faint">
+                    No request data yet.
+                  </td>
                 </tr>
               )}
               {rows.map((item) => (
-                <tr key={item.id}>
-                  <td>{formatTime(item.timestamp)}</td>
-                  <td>{item.ip}</td>
-                  <td>{formatLocation(item.location)}</td>
-                  <td>{item.path}</td>
-                  <td>{item.method}</td>
+                <tr
+                  key={item.id}
+                  className="border-b border-line/60 transition-colors duration-150 last:border-0 hover:bg-surface/60"
+                >
+                  <td className="whitespace-nowrap px-4 py-3 text-fg/90">{formatTime(item.timestamp)}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-muted">{item.ip}</td>
+                  <td className="px-4 py-3 text-fg/80">{formatLocation(item.location)}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-signal">{item.path}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-muted">{item.method}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
-    </main>
+    </DashboardShell>
   )
 }

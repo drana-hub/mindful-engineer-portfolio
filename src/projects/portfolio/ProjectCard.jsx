@@ -1,9 +1,15 @@
+import { Link } from 'react-router-dom'
 import Tag from '../../shared/components/Tag'
 import StatusBadge from '../../shared/components/StatusBadge'
 
 /** A link is "real" only if it's set and not a [[PLACEHOLDER]] / mailto-placeholder. */
 function isReal(href) {
   return Boolean(href) && !href.includes('[[')
+}
+
+/** Internal routes start with a single slash (e.g. "/request-tracker"). */
+function isInternal(href) {
+  return href.startsWith('/') && !href.startsWith('//')
 }
 
 /** @param {{ project: import('../../content/projects').Project }} props */
@@ -44,13 +50,21 @@ function ProjectLink({ href, label }) {
       </span>
     )
   }
+
+  const className =
+    'font-mono text-xs text-muted underline-offset-4 transition-colors duration-200 hover:text-signal hover:underline'
+
+  // Internal routes navigate in-app (same tab); external links open in a new tab.
+  if (isInternal(href)) {
+    return (
+      <Link to={href} className={className}>
+        {label} →
+      </Link>
+    )
+  }
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="font-mono text-xs text-muted underline-offset-4 transition-colors duration-200 hover:text-signal hover:underline"
-    >
+    <a href={href} target="_blank" rel="noreferrer noopener" className={className}>
       {label} ↗
     </a>
   )
