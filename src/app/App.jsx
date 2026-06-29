@@ -11,10 +11,10 @@ export default function App() {
   const collectedPathsRef = useRef(new Set())
 
   useEffect(() => {
-    // Only send analytics when an API base is configured (i.e. in the
-    // deployed build). Locally without a .env this is empty, so we skip the
-    // beacon — that avoids noisy ECONNREFUSED proxy errors in `npm run dev`.
-    if (!import.meta.env.VITE_API_BASE_URL) {
+    // Only send analytics from the deployed build with a configured API base.
+    // Skip in dev so local navigation doesn't pollute production analytics
+    // (and to avoid noisy proxy errors when no backend is configured).
+    if (import.meta.env.DEV || !import.meta.env.VITE_API_BASE_URL) {
       return
     }
 

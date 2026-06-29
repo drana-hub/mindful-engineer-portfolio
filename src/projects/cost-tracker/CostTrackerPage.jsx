@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import StatCard from '../../shared/components/StatCard'
 import DashboardShell from '../../shared/components/DashboardShell'
-import { fetchJson } from '../../shared/api'
+import { fetchJson, isApiConfigured } from '../../shared/api'
 import { useDocumentMeta } from '../../shared/useDocumentMeta'
+import ApiNotice from '../../shared/components/ApiNotice'
 
 const REFRESH_INTERVAL = 60000
 
@@ -51,6 +52,10 @@ export default function CostTrackerPage() {
   }
 
   useEffect(() => {
+    if (!isApiConfigured) {
+      setLoading(false)
+      return
+    }
     fetchData()
     const interval = setInterval(fetchData, REFRESH_INTERVAL)
     return () => clearInterval(interval)
@@ -71,6 +76,8 @@ export default function CostTrackerPage() {
       live
       updatedAt={updatedAt}
     >
+      {!isApiConfigured && <ApiNotice />}
+
       {error && (
         <p className="mb-6 rounded-md border border-warm/40 bg-warm/10 px-4 py-3 font-mono text-sm text-warm">
           {error}
