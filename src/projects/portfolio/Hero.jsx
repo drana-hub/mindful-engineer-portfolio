@@ -84,7 +84,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.2, ease }}
-          className="relative mx-auto w-full max-w-sm lg:max-w-none"
+          className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:max-w-none"
         >
           <div className="rounded-3xl border border-line bg-surface/70 p-4 shadow-[0_1px_0_rgba(0,0,0,0.02),0_30px_60px_-30px_rgba(0,0,0,0.15)] backdrop-blur">
             <SystemsDiagram className="h-auto w-full" />

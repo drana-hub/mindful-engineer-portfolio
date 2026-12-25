@@ -15,7 +15,7 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <article className="group flex h-full flex-col rounded-3xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-fg/20 hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,0.25)]">
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="mb-6 flex min-h-6 items-center justify-between gap-4">
         <span className="font-mono text-xs text-faint">{String(index).padStart(2, '0')}</span>
         <StatusBadge status={status} />
       </div>
