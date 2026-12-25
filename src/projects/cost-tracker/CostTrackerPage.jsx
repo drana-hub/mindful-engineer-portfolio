@@ -73,7 +73,7 @@ export default function CostTrackerPage() {
       index="live project · cost tracker"
       title="Cost tracker"
       description="AWS Cost Explorer spend for this project's resources — daily and service-level. Numbers are service-level billing data (not per-resource) and refresh every minute."
-      live
+      live={isApiConfigured}
       updatedAt={updatedAt}
     >
       {!isApiConfigured && <ApiNotice />}
@@ -99,7 +99,7 @@ export default function CostTrackerPage() {
 
           <section className="mt-12" aria-label="Services this month">
             <h2 className="label-mono mb-4 text-muted">services used · current month</h2>
-            <div className="rounded-lg border border-line bg-surface p-5">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               {services.length === 0 ? (
                 <p className="font-mono text-sm text-faint">No billable usage returned yet.</p>
               ) : (
@@ -122,7 +122,7 @@ export default function CostTrackerPage() {
 
           <section className="mt-12" aria-label="Daily cost trend">
             <h2 className="label-mono mb-4 text-muted">daily cost trend · last 14 days</h2>
-            <div className="rounded-lg border border-line bg-surface p-5">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               {dailyTrend.length === 0 ? (
                 <p className="font-mono text-sm text-faint">No daily cost data yet.</p>
               ) : (

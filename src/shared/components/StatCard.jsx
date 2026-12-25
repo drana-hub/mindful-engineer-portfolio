@@ -5,10 +5,10 @@
  */
 export default function StatCard({ title, value, hint }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-5">
-      <p className="label-mono text-muted">{title}</p>
-      <p className="mt-2 font-display text-3xl font-semibold tracking-tight text-fg">{value}</p>
-      {hint && <p className="mt-1 font-mono text-xs text-faint">{hint}</p>}
+    <div className="rounded-2xl border border-line bg-surface p-5">
+      <p className="label-mono">{title}</p>
+      <p className="mt-3 font-display text-4xl leading-none tracking-tight text-fg">{value}</p>
+      {hint && <p className="mt-2 font-mono text-xs text-faint">{hint}</p>}
     </div>
   )
 }

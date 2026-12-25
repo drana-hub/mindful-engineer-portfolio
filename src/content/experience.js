@@ -3,6 +3,8 @@
  * @property {string} company
  * @property {string} title       Use [[ROLE_TITLE]] until confirmed.
  * @property {string} dates       Use [[ROLE_DATES]] until confirmed.
+ *
+ * Any field or bullet that still contains [[...]] is hidden on the live site.
  * @property {string} location
  * @property {string[]} bullets   Impact numbers stay as [[METRIC]] until confirmed.
  */
@@ -12,7 +14,7 @@ export const experience = [
   {
     company: 'Delivery Solutions (a UPS company)',
     title: 'Senior Software Engineer II',
-    dates: '[[ROLE_DATES]]',
+    dates: 'Nov 2023 — Present',
     location: 'Remote',
     bullets: [
       'Build and operate event-driven microservices on AWS (Lambda, API Gateway, EventBridge, DynamoDB) powering order and fulfilment workflows.',
@@ -23,14 +25,14 @@ export const experience = [
   {
     company: 'Deltatech Gaming',
     title: '[[ROLE_TITLE]]',
-    dates: '[[ROLE_DATES]]',
+    dates: 'Aug 2022 — Nov 2023',
     location: '[[LOCATION]]',
     bullets: ['[[BULLETS]] — 2–3 lines on what you built and its impact.'],
   },
   {
     company: 'Contata Solutions',
     title: '[[ROLE_TITLE]]',
-    dates: '[[ROLE_DATES]]',
+    dates: 'Jan 2020 — Nov 2021',
     location: '[[LOCATION]]',
     bullets: ['[[BULLETS]] — 2–3 lines on what you built and its impact.'],
   },

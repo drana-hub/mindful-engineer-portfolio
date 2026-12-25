@@ -68,7 +68,7 @@ export default function RequestTrackerPage() {
       index="live project · request tracker"
       title="Request tracker"
       description="Live incoming requests to this domain with source location and timestamp. Events are collected by an AWS Lambda function and stored in DynamoDB with a 30-day TTL; counters are pre-aggregated for cheap reads."
-      live
+      live={isApiConfigured}
       updatedAt={updatedAt}
     >
       {!isApiConfigured && <ApiNotice />}
@@ -88,7 +88,7 @@ export default function RequestTrackerPage() {
 
       <section className="mt-12" aria-label="Recent requests">
         <h2 className="label-mono mb-4 text-muted">recent requests</h2>
-        <div className="overflow-x-auto rounded-lg border border-line">
+        <div className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-line bg-surface">

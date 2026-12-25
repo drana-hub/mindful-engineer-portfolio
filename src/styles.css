@@ -1,43 +1,66 @@
 @import 'tailwindcss';
 
+/* Dark mode follows a `.dark` class on <html> (set before paint in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ──────────────────────────────────────────────────────────────────────────
-   Design tokens — "Blueprint at rest"
-   Calm precision / systems thinking. A dimmed control-room palette: a deep
-   teal-ink base (not black), a quiet aqua "signal" accent for the systems
-   motif, and a warm sand co-accent so it reads human, not sterile.
+   Design tokens — "Quiet editorial"
+   A calm, print-inspired system: warm paper and ink in light mode, a soft
+   charcoal in dark mode, one restrained evergreen accent, a serif display
+   face for headings and a mono face for small engineering labels.
+
+   Token names are kept from the previous system so every page (portfolio,
+   writing, dashboards) picks up both themes without per-component changes:
+     ink = page background · surface = cards · line = hairlines
+     fg / muted / faint = text tiers · signal = accent · warm = notices
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Surfaces */
-  --color-ink: #0f1a1c; /* page background — deep teal-ink */
-  --color-surface: #16252a; /* raised panels / cards */
-  --color-surface-2: #1c2f34; /* hover / elevated */
-  --color-line: #24383d; /* hairline borders */
+  /* Light (default) */
+  --color-ink: #f8f6f1; /* page — warm paper */
+  --color-surface: #fffefb; /* cards */
+  --color-surface-2: #f1eee7; /* hover / inset */
+  --color-line: #e4dfd5; /* hairlines */
 
-  /* Text */
-  --color-fg: #e6edeb; /* primary text — soft porcelain */
-  --color-muted: #8fa3a0; /* secondary text — desaturated sage */
-  --color-faint: #82938f; /* tertiary text — meets WCAG AA (>=4.5:1) on base & surfaces */
+  --color-fg: #1b1b18; /* primary text — ink */
+  --color-muted: #57544d; /* secondary text */
+  --color-faint: #6f6b63; /* tertiary text — AA on paper and cards */
 
-  /* Accents */
-  --color-signal: #5fd0c5; /* calm aqua — the "trace" / primary accent */
-  --color-signal-dim: #2f6b66; /* dimmed signal for edges/grids */
-  --color-warm: #e0a878; /* soft sand — sparing human-warm highlight */
+  --color-signal: #1f5f4f; /* evergreen accent */
+  --color-signal-dim: #9dbdb3; /* soft accent for lines and rules */
+  --color-warm: #9a4f1e; /* notices */
 
   /* Typefaces */
-  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Type scale (intentional, ~1.25 major third) */
-  --text-label: 0.75rem; /* mono labels / kickers */
+  --text-label: 0.72rem;
   --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.12em;
+  --text-label--letter-spacing: 0.14em;
 }
 
-/* ── Base layer ───────────────────────────────────────────────────────────── */
 @layer base {
+  .dark {
+    --color-ink: #111210; /* soft charcoal, not pure black */
+    --color-surface: #181917;
+    --color-surface-2: #20211e;
+    --color-line: #2c2d29;
+
+    --color-fg: #eceae4;
+    --color-muted: #a7a49c;
+    --color-faint: #8f8c84;
+
+    --color-signal: #8fd0bb;
+    --color-signal-dim: #3c6b5f;
+    --color-warm: #e0a476;
+  }
+
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -45,19 +68,21 @@
     background: var(--color-ink);
     color: var(--color-fg);
     font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Visible, consistent keyboard focus everywhere */
   :focus-visible {
     outline: 2px solid var(--color-signal);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-signal) 30%, transparent);
+    background: color-mix(in srgb, var(--color-signal) 22%, transparent);
     color: var(--color-fg);
   }
 
@@ -75,15 +100,33 @@
   }
 }
 
-/* ── Small reusable primitives ────────────────────────────────────────────── */
 @layer components {
-  /* Mono utility label — engineer's vernacular for kickers, indices, data */
+  /* Small uppercase mono label — kickers, indices, metadata */
   .label-mono {
     font-family: var(--font-mono);
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);
     letter-spacing: var(--text-label--letter-spacing);
     text-transform: uppercase;
-    color: var(--color-signal);
+    color: var(--color-faint);
+  }
+
+  /* Underline that grows on hover — used for quiet text links */
+  .link-quiet {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease, color 0.2s ease;
+  }
+  .link-quiet:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Very soft paper grain + top glow behind the hero */
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 70% 0%, color-mix(in srgb, var(--color-signal) 9%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 0% 20%, color-mix(in srgb, var(--color-warm) 6%, transparent), transparent 70%);
   }
 }

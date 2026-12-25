@@ -1,27 +1,29 @@
-import SectionHeading from '../../shared/components/SectionHeading'
+import Section from '../../shared/components/Section'
 import Reveal from '../../shared/components/Reveal'
-import Tag from '../../shared/components/Tag'
 import { skills } from '../../content/skills'
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20" aria-labelledby="skills-title">
-      <SectionHeading index="03 / skills" title="Skills" id="skills-title" />
-
-      <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+    <Section id="skills" index="03" title="Skills">
+      <dl className="grid gap-x-12 sm:grid-cols-2">
         {skills.map((group, i) => (
-          <Reveal key={group.group} delay={(i % 2) * 0.05}>
-            <h3 className="label-mono mb-3 text-muted">{group.group}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li key={item}>
-                  <Tag>{item}</Tag>
-                </li>
+          <Reveal key={group.group} delay={(i % 2) * 0.04} className="border-t border-line py-5">
+            <dt className="label-mono mb-2.5">{group.group}</dt>
+            <dd className="text-[0.95rem] leading-relaxed text-fg">
+              {group.items.map((item, j) => (
+                <span key={item}>
+                  {item}
+                  {j < group.items.length - 1 && (
+                    <span className="mx-2 text-faint" aria-hidden="true">
+                      /
+                    </span>
+                  )}
+                </span>
               ))}
-            </ul>
+            </dd>
           </Reveal>
         ))}
-      </div>
-    </section>
+      </dl>
+    </Section>
   )
 }

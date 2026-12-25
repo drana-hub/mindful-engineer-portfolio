@@ -3,6 +3,8 @@
  * @property {string} label   Visible label (e.g. "LinkedIn")
  * @property {string} href    URL or mailto:. Use [[PLACEHOLDER]] until known.
  * @property {string} handle  Short display handle (e.g. "@divyanshrana")
+ *
+ * Links that still contain [[...]] are hidden on the live site.
  */
 
 /**
@@ -24,8 +26,8 @@ export const profile = {
   openToRoles: 'open to senior backend / ai engineering roles',
   contacts: [
     { label: 'LinkedIn', href: '[[LINKEDIN_URL]]', handle: '[[LINKEDIN_HANDLE]]' },
-    { label: 'GitHub', href: '[[GITHUB_URL]]', handle: '[[GITHUB_HANDLE]]' },
+    { label: 'GitHub', href: 'https://github.com/drana-hub', handle: 'drana-hub' },
     { label: 'Email', href: 'mailto:[[EMAIL]]', handle: '[[EMAIL]]' },
-    { label: 'Blog', href: '[[BLOG_URL]]', handle: 'mindful-engineer.in' },
+    { label: 'Writing', href: '/writing', handle: 'mindful-engineer.in/writing' },
   ],
 }

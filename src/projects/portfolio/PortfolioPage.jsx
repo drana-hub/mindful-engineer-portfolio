@@ -1,6 +1,7 @@
 import { useDocumentMeta } from '../../shared/useDocumentMeta'
 import SiteNav from './SiteNav'
 import Hero from './Hero'
+import Highlights from './Highlights'
 import About from './About'
 import Experience from './Experience'
 import Skills from './Skills'
@@ -23,23 +24,24 @@ export default function PortfolioPage() {
     <div className="min-h-screen bg-ink text-fg">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-signal focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
       >
         Skip to content
       </a>
 
+      <span id="top" />
       <SiteNav />
 
       <main id="main">
-        <span id="top" />
         <Hero />
+        <Highlights />
         <About />
         <Experience />
         <Skills />
         <Projects />
         <WritingTeaser />
-        <Contact />
       </main>
+      <Contact />
     </div>
   )
 }

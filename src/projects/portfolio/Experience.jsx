@@ -1,43 +1,44 @@
-import SectionHeading from '../../shared/components/SectionHeading'
+import Section from '../../shared/components/Section'
 import Reveal from '../../shared/components/Reveal'
 import { experience } from '../../content/experience'
+import { isFilled } from '../../shared/content'
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20"
-      aria-labelledby="experience-title"
-    >
-      <SectionHeading index="02 / experience" title="Experience" id="experience-title" />
-
-      <ol className="relative border-l border-line">
-        {experience.map((role, i) => (
-          <li key={role.company} className="mb-10 ml-6 last:mb-0">
-            {/* timeline node */}
-            <span
-              className="absolute -left-[6px] mt-1.5 h-3 w-3 rounded-full border-2 border-signal bg-ink"
-              aria-hidden="true"
-            />
-            <Reveal delay={i * 0.05}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="font-display text-xl font-semibold text-fg">{role.company}</h3>
-                <span className="font-mono text-xs text-faint">{role.dates}</span>
-              </div>
-              <p className="mt-1 text-sm text-signal">{role.title}</p>
-              <p className="font-mono text-xs text-muted">{role.location}</p>
-              <ul className="mt-4 space-y-2">
-                {role.bullets.map((b, j) => (
-                  <li key={j} className="flex gap-3 text-sm leading-relaxed text-fg/90">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-signal-dim" aria-hidden="true" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </li>
-        ))}
+    <Section id="experience" index="02" title="Experience">
+      <ol className="divide-y divide-line border-y border-line">
+        {experience.map((role, i) => {
+          const bullets = role.bullets.filter(isFilled)
+          const meta = [role.title, role.location].filter(isFilled)
+          return (
+            <li key={role.company}>
+              <Reveal delay={i * 0.04} className="grid gap-3 py-8 sm:grid-cols-[10rem_1fr] sm:gap-8">
+                <p className="font-mono text-xs leading-6 text-faint">{isFilled(role.dates) ? role.dates : ''}</p>
+                <div>
+                  <h3 className="text-lg font-medium tracking-tight text-fg">{role.company}</h3>
+                  {meta.length > 0 && (
+                    <p className="mt-1 text-sm text-muted">
+                      {isFilled(role.title) && <span className="text-signal">{role.title}</span>}
+                      {isFilled(role.title) && isFilled(role.location) && <span aria-hidden="true"> · </span>}
+                      {isFilled(role.location) && <span>{role.location}</span>}
+                    </p>
+                  )}
+                  {bullets.length > 0 && (
+                    <ul className="mt-4 max-w-2xl space-y-2.5">
+                      {bullets.map((b, j) => (
+                        <li key={j} className="relative pl-5 text-[0.95rem] leading-relaxed text-muted">
+                          <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-signal-dim" aria-hidden="true" />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </Reveal>
+            </li>
+          )
+        })}
       </ol>
-    </section>
+    </Section>
   )
 }

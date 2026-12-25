@@ -66,12 +66,12 @@ export const projects = [
     title: 'mindful-engineer.in',
     pitch: 'This site — portfolio and technical blog.',
     problem:
-      'A calm, content-driven home for my work and writing, deployed on AWS (S3 + CloudFront, Lambda) and built to be edited by appending data, not rewriting components.',
-    stack: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'AWS'],
+      'A calm, content-driven home for my work and writing, deployed on Vercel and built to be edited by appending data, not rewriting components.',
+    stack: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'Vercel'],
     status: 'Live',
     links: {
       live: 'https://mindful-engineer.in',
-      repo: '[[REPO_URL]]',
+      repo: 'https://github.com/drana-hub/mindful-engineer-portfolio',
     },
   },
 

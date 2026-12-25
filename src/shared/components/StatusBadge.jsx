@@ -1,21 +1,25 @@
+import { isFilled } from '../content'
+
 /**
- * Status badge for a project. Known statuses get a color; anything else
- * (including a [[STATUS]] placeholder) renders in a neutral style.
+ * Status badge for a project. Unfilled ([[STATUS]]) renders nothing.
  *
  * @param {{ status: string }} props
  */
 const STYLES = {
-  Live: { dot: 'bg-signal', text: 'text-signal' },
-  'In progress': { dot: 'bg-warm', text: 'text-warm' },
-  Building: { dot: 'bg-warm', text: 'text-warm' },
+  Live: 'text-signal border-signal/30 bg-signal/5',
+  'In progress': 'text-warm border-warm/30 bg-warm/5',
+  Building: 'text-warm border-warm/30 bg-warm/5',
 }
 
 export default function StatusBadge({ status }) {
-  const style = STYLES[status] ?? { dot: 'bg-faint', text: 'text-muted' }
+  if (!isFilled(status)) return null
+  const style = STYLES[status] ?? 'text-muted border-line'
   return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider">
-      <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
-      <span className={style.text}>{status}</span>
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] uppercase tracking-wider ${style}`}
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+      {status}
     </span>
   )
 }
