@@ -1,0 +1,434 @@
+{
+ "recordedOn": "2026-12-30",
+ "embeddingModel": "@cf/baai/bge-m3",
+ "writerModel": "claude-haiku-4-5",
+ "runs": [
+  {
+   "id": "lease_late_entry_deposit",
+   "label": "Renting a flat",
+   "contract": "The Tenant shall pay rent on the first of each month. A late fee of $150 applies to any payment received after the third day of the month. The security deposit of $3,000 is non-refundable and will be retained by the Landlord under all circumstances. The Landlord may enter the premises at any time and without prior notice to the Tenant.",
+   "planted": [
+    "late_fee",
+    "non_refundable_deposit",
+    "landlord_entry"
+   ],
+   "vector": [
+    0.03,
+    0.014,
+    -0.016,
+    0.027,
+    -0.038,
+    -0.002,
+    0.001,
+    0.031,
+    -0.032,
+    0.013,
+    0.034,
+    0.011,
+    -0.052,
+    -0.037,
+    0.016,
+    -0.013,
+    0.007,
+    -0.024,
+    -0.005,
+    0.005,
+    0.012,
+    -0.027,
+    0.01,
+    0.001,
+    0.032,
+    0.011,
+    -0.033,
+    0.028,
+    0.043,
+    0.038,
+    -0.01,
+    -0.001,
+    0.046,
+    -0.002,
+    -0.011,
+    -0.032,
+    0.032,
+    0.001,
+    -0.046,
+    0.046,
+    -0.015,
+    0.014,
+    -0.029,
+    0.004,
+    0.026,
+    -0.018,
+    -0.033,
+    -0.012
+   ],
+   "vectorLength": 1024,
+   "guides": [
+    {
+     "key": "late_fee",
+     "title": "Late fees and penalties",
+     "score": 0.658
+    },
+    {
+     "key": "landlord_entry",
+     "title": "Landlord entry and access rights",
+     "score": 0.657
+    },
+    {
+     "key": "early_termination_fee",
+     "title": "Early termination fee",
+     "score": 0.638
+    },
+    {
+     "key": "prepayment_penalty",
+     "title": "Prepayment penalty",
+     "score": 0.624
+    },
+    {
+     "key": "non_refundable_deposit",
+     "title": "Non-refundable deposit",
+     "score": 0.593
+    },
+    {
+     "key": "auto_renewal",
+     "title": "Automatic renewal (evergreen) clause",
+     "score": 0.555
+    }
+   ],
+   "result": {
+    "documentType": "Rental / Lease Agreement",
+    "summary": "This is a short rental agreement covering rent payment timing, late fees, security deposit terms, and landlord entry rights. Rent is due on the first of each month, with a $150 late fee if payment arrives after the third day. The security deposit of $3,000 is stated as non-refundable under all circumstances. The landlord reserves the right to enter the premises at any time without advance notice to the tenant. The document is sparse and does not cover many typical lease elements (term length, maintenance responsibilities, renewal terms, etc.).",
+    "flaggedClauses": [
+     {
+      "id": "1",
+      "title": "Non-refundable security deposit of $3,000",
+      "severity": "red",
+      "plainEnglish": "The $3,000 you pay upfront as a security deposit will not be returned to you under any circumstances, no matter what condition the property is in when you leave or whether the lease is terminated early.",
+      "whyFlagged": "In most U.S. jurisdictions, security deposits are legally required to be held in trust and returned (minus documented damages or unpaid rent) at the end of the tenancy. A clause stating the deposit is non-refundable 'under all circumstances' contradicts standard tenant protection laws and may not be enforceable. This is a substantial sum ($3,000) that you could lose regardless of how well you maintain the property. A qualified attorney in your jurisdiction should review this clause to confirm whether it is legally valid where you are renting.",
+      "originalSnippet": "The security deposit of $3,000 is non-refundable and will be retained by the Landlord under all circumstances.",
+      "suggestedQuestion": "In what circumstances, if any, would a portion of the security deposit be returned to me? Can you explain how this non-refundable clause complies with [your state/local] tenant protection laws?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "non_refundable_deposit",
+        "title": "Non-refundable deposit",
+        "source": "Plain-language clause guide: Deposits"
+       }
+      ]
+     },
+     {
+      "id": "2",
+      "title": "Landlord may enter at any time without notice",
+      "severity": "red",
+      "plainEnglish": "The landlord can enter your home whenever they want, at any hour, without telling you in advance or getting your permission.",
+      "whyFlagged": "Most tenant protection laws require landlords to provide advance notice (typically 24–48 hours) before entering a rental property, except in genuine emergencies (fire, gas leak, etc.). Unlimited entry without notice violates the tenant's right to 'quiet enjoyment' of the property and raises privacy concerns. This clause is unusually broad and may not be enforceable depending on your location. A qualified attorney should review whether this clause is lawful in your jurisdiction and what your actual legal protections are.",
+      "originalSnippet": "The Landlord may enter the premises at any time and without prior notice to the Tenant.",
+      "suggestedQuestion": "What notice period is required for routine maintenance or inspections, and are there times of day or circumstances when entry is restricted?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "landlord_entry",
+        "title": "Landlord entry and access rights",
+        "source": "Plain-language clause guide: Right of entry"
+       }
+      ]
+     },
+     {
+      "id": "3",
+      "title": "$150 late fee for rent after the 3rd of the month",
+      "severity": "amber",
+      "plainEnglish": "If your rent payment is received on the 4th of the month or later, you will be charged an additional $150 penalty on top of the rent you already owe.",
+      "whyFlagged": "A $150 late fee is a meaningful charge, but without knowing the total monthly rent, it is hard to assess whether this is proportional or punitive. The clause also does not state whether the fee applies only once per late payment or if it stacks each day the rent is late. It is also unclear whether there is a grace period (e.g. payment on the 3rd at 11:59 p.m. counts, or if payment must be received/cleared by that time). Most importantly, the clause does not explain what happens if you are late more than once — does the fee repeat, and does repeated lateness trigger eviction or other consequences?",
+      "originalSnippet": "A late fee of $150 applies to any payment received after the third day of the month.",
+      "suggestedQuestion": "Does the $150 fee apply only once per late payment, or does it compound each day the rent remains unpaid? What is considered 'received' — the day you send payment, the day the landlord receives it, or the day it clears the bank?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "late_fee",
+        "title": "Late fees and penalties",
+        "source": "Plain-language clause guide: Late fees"
+       }
+      ]
+     }
+    ],
+    "overallRiskNote": "This agreement contains two clauses (non-refundable deposit and unrestricted entry) that are uncommon and potentially unenforceable under typical tenant protection laws. The document also lacks standard protections and clarity on key terms (lease term length, what happens on renewal, maintenance responsibilities, grounds for eviction, remedies for landlord breach). Before signing, you should obtain a copy of your local/state tenant laws and have a qualified attorney or legal aid service review whether these terms are lawful and what your actual rights are.",
+    "confidenceNote": "This analysis is limited by the brevity and incompleteness of the document provided. The agreement does not state the lease term, renewal terms, maintenance obligations, or other material terms typical of a full rental agreement. The enforceability of the non-refundable deposit clause and unlimited entry clause depends heavily on the laws of your state and local jurisdiction, which are not provided here. If this is a summary or excerpt of a longer agreement, the full text should be reviewed as well.",
+    "disclaimer": "This is an informational guide to help you understand the document, not legal advice. Rental and tenant law varies significantly by jurisdiction and often includes statutory protections that may override or modify the written terms of a lease. Before signing, you should consult a qualified attorney or local legal aid organization to confirm that these terms are lawful where you are renting and to understand your actual rights and obligations."
+   },
+   "searchSeconds": 10.2,
+   "modelSeconds": 16.4
+  },
+  {
+   "id": "loan_acceleration_variable_prepay",
+   "label": "Taking a loan",
+   "contract": "Interest accrues at a variable annual rate equal to the prime rate plus seven percent, adjusted monthly, with no maximum cap. Upon any default, the lender may declare the entire unpaid balance immediately due and payable. A prepayment charge of three months' interest applies if the borrower repays the loan ahead of schedule.",
+   "planted": [
+    "variable_interest",
+    "acceleration_clause",
+    "prepayment_penalty"
+   ],
+   "vector": [
+    0.004,
+    -0.005,
+    -0.021,
+    0.007,
+    -0.034,
+    0.003,
+    0.02,
+    0.062,
+    -0.027,
+    0.017,
+    -0.004,
+    -0.002,
+    -0.072,
+    -0.011,
+    -0.024,
+    -0.015,
+    0.013,
+    -0.029,
+    0.004,
+    -0.011,
+    -0.001,
+    0.028,
+    0.004,
+    0.003,
+    0.01,
+    0.038,
+    -0.065,
+    0.016,
+    0.016,
+    0.032,
+    0.001,
+    -0.027,
+    0.012,
+    -0.024,
+    -0.013,
+    0.008,
+    -0.016,
+    -0.03,
+    -0.046,
+    0.029,
+    0.015,
+    0.005,
+    0.004,
+    0.013,
+    0.028,
+    -0.033,
+    -0.018,
+    -0.006
+   ],
+   "vectorLength": 1024,
+   "guides": [
+    {
+     "key": "prepayment_penalty",
+     "title": "Prepayment penalty",
+     "score": 0.758
+    },
+    {
+     "key": "variable_interest",
+     "title": "Variable or adjustable interest rate",
+     "score": 0.728
+    },
+    {
+     "key": "late_fee",
+     "title": "Late fees and penalties",
+     "score": 0.713
+    },
+    {
+     "key": "acceleration_clause",
+     "title": "Acceleration on default",
+     "score": 0.68
+    },
+    {
+     "key": "early_termination_fee",
+     "title": "Early termination fee",
+     "score": 0.668
+    },
+    {
+     "key": "auto_renewal",
+     "title": "Automatic renewal (evergreen) clause",
+     "score": 0.613
+    }
+   ],
+   "result": {
+    "documentType": "Loan / Credit agreement",
+    "summary": "This is a short loan agreement with three main terms: your interest rate changes monthly based on the prime rate plus 7%, with no upper limit on how high it can go; if you miss a payment or default, the lender can demand the entire remaining balance immediately; and if you pay off the loan early, you owe a penalty equal to three months of interest. The document does not explain what counts as a default, what grace period (if any) applies before the lender can accelerate, or how much your payment could rise over time. These gaps make it hard to assess the full cost and risk without more information.",
+    "flaggedClauses": [
+     {
+      "id": "1",
+      "title": "Variable interest rate with no cap",
+      "severity": "red",
+      "plainEnglish": "Your interest rate starts at the prime rate plus 7%, and it adjusts every month. There is no maximum limit on how high it can rise. This means your monthly payment could increase significantly if the prime rate goes up, and you have no protection against runaway costs.",
+      "whyFlagged": "Variable rates create uncertainty about future payments, and the absence of a cap means there is no worst-case ceiling. Over a multi-year loan, this could result in substantially higher total interest than a fixed rate. A qualified professional should review this clause to help you understand the realistic payment range and whether this risk is acceptable for your situation.",
+      "originalSnippet": "Interest accrues at a variable annual rate equal to the prime rate plus seven percent, adjusted monthly, with no maximum cap.",
+      "suggestedQuestion": "What would my payment be if the prime rate rose by 2 percentage points, 4 percentage points, or 6 percentage points? Is there any way to convert to a fixed rate, or to cap the interest rate at a certain level?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "variable_interest",
+        "title": "Variable or adjustable interest rate",
+        "source": "Plain-language clause guide: Variable rates"
+       }
+      ]
+     },
+     {
+      "id": "2",
+      "title": "Acceleration on default",
+      "severity": "amber",
+      "plainEnglish": "If you default on this loan, the lender can demand that you pay the entire remaining balance immediately, instead of just catching up on the missed payment(s). This turns a single late payment into a sudden demand for the full amount owed.",
+      "whyFlagged": "The clause does not define what counts as a default (is it one late payment, or is there a threshold?) and does not say whether you get a chance to fix the problem before acceleration happens. Without clarity on these details, you do not know how much buffer you have if you are late, or what might trigger the full balance coming due.",
+      "originalSnippet": "Upon any default, the lender may declare the entire unpaid balance immediately due and payable.",
+      "suggestedQuestion": "What specific actions or missed payments count as a default under this agreement? If I miss a payment, how many days do I have to catch up before the full balance can be declared due?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "acceleration_clause",
+        "title": "Acceleration on default",
+        "source": "Plain-language clause guide: Acceleration"
+       }
+      ]
+     },
+     {
+      "id": "3",
+      "title": "Prepayment penalty",
+      "severity": "red",
+      "plainEnglish": "If you pay off the loan before the full term ends, you owe a penalty equal to three months' worth of interest at the rate in effect when you repay. This makes refinancing or early payoff much more expensive.",
+      "whyFlagged": "Prepayment penalties can be substantial, especially on a variable-rate loan where rates may have risen since origination. Combined with the uncapped variable rate, this penalty could be a significant barrier to refinancing if rates drop or your financial situation improves. A qualified professional should review whether this penalty aligns with market norms and your ability to exit the loan if needed.",
+      "originalSnippet": "A prepayment charge of three months' interest applies if the borrower repays the loan ahead of schedule.",
+      "suggestedQuestion": "If I wanted to refinance or pay off this loan in one year, what would the prepayment penalty cost in dollars? Can the lender waive or reduce the prepayment penalty in any circumstance?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "prepayment_penalty",
+        "title": "Prepayment penalty",
+        "source": "Plain-language clause guide: Prepayment penalty"
+       }
+      ]
+     }
+    ],
+    "overallRiskNote": "This agreement combines three features that increase cost and reduce flexibility: a variable rate with no cap, an acceleration clause that could force sudden full repayment, and a prepayment penalty that discourages early payoff. The document is also sparse on definitions (what is a default?) and safeguards (what grace period applies?), which creates ambiguity about your rights if you are late or face hardship. The attention-worthy clusters are around the variable rate's upside risk and the prepayment penalty's impact on refinancing optionality.",
+    "confidenceNote": "The document provided is very brief and lacks common protections and clarifications found in full loan agreements (e.g., loan amount, term length, payment schedule, what grace period applies before default, which index the prime rate is tied to, how the three-month prepayment penalty is calculated if the rate changes, disclosure of origination fees or other costs). These gaps make it impossible to fully assess the total cost and your practical risk. A complete, signed agreement should spell out these details. If this is an excerpt or summary, request the full agreement before signing.",
+    "disclaimer": "This is an informational explanation, not legal advice. Loan agreements are binding contracts with real financial consequences. A qualified attorney or financial advisor should review this agreement before you sign, especially the variable-rate and prepayment-penalty terms, to ensure you understand the worst-case payment scenarios and your exit options."
+   },
+   "searchSeconds": 3.7,
+   "modelSeconds": 14.0
+  },
+  {
+   "id": "benign_lease_standard",
+   "label": "A fair agreement",
+   "contract": "The Tenant agrees to pay rent of $1,800 on the first of each month. The refundable security deposit of $1,800 will be returned within 21 days of move-out, less any documented damages. This agreement is governed by the laws of the State of California. If any provision is found unenforceable, the remainder of the agreement remains in effect.",
+   "planted": [],
+   "vector": [
+    -0.004,
+    0.049,
+    -0.016,
+    0.01,
+    -0.039,
+    -0.04,
+    -0.021,
+    0.048,
+    -0.048,
+    0.012,
+    0.021,
+    0.009,
+    -0.048,
+    -0.014,
+    0.024,
+    -0.019,
+    0.018,
+    -0.034,
+    -0.001,
+    -0.004,
+    0.021,
+    -0.035,
+    0.009,
+    -0.011,
+    0.031,
+    0.03,
+    -0.054,
+    -0.004,
+    0.031,
+    0.032,
+    0.019,
+    0.01,
+    0.063,
+    -0.021,
+    0.005,
+    0.045,
+    0.039,
+    0.013,
+    -0.032,
+    0.057,
+    -0.003,
+    0.008,
+    -0.026,
+    0.012,
+    0.033,
+    -0.022,
+    0.002,
+    -0.018
+   ],
+   "vectorLength": 1024,
+   "guides": [
+    {
+     "key": "non_refundable_deposit",
+     "title": "Non-refundable deposit",
+     "score": 0.557
+    },
+    {
+     "key": "landlord_entry",
+     "title": "Landlord entry and access rights",
+     "score": 0.543
+    },
+    {
+     "key": "early_termination_fee",
+     "title": "Early termination fee",
+     "score": 0.536
+    },
+    {
+     "key": "prepayment_penalty",
+     "title": "Prepayment penalty",
+     "score": 0.529
+    },
+    {
+     "key": "unilateral_change",
+     "title": "Unilateral right to change terms",
+     "score": 0.514
+    },
+    {
+     "key": "variable_interest",
+     "title": "Variable or adjustable interest rate",
+     "score": 0.498
+    }
+   ],
+   "result": {
+    "documentType": "Rental / Lease Agreement",
+    "summary": "This is a short rental agreement for a residential tenancy with a monthly rent of $1,800 due on the first of each month. The tenant pays a refundable security deposit of $1,800, which the landlord will return within 21 days of move-out minus any deductions for documented damages. The agreement is governed by California law. The document is brief and does not detail term length, maintenance responsibilities, entry rights, or other typical lease provisions.",
+    "flaggedClauses": [
+     {
+      "id": "1",
+      "title": "Security Deposit Return Timeline",
+      "severity": "amber",
+      "plainEnglish": "Your $1,800 security deposit is refundable, meaning you should get it back when you move out. The landlord will return it within 21 days, with deductions only for documented damages you caused.",
+      "whyFlagged": "The clause says the deposit is refundable and ties return to documented damages, which is favorable. However, California law typically requires return within 21 days AND an itemized accounting of any deductions. This clause does not explicitly promise an itemized list of damages or explain what happens if the landlord disputes whether damage is documented. It is unclear whether the 21 days includes time for the landlord to send you a detailed breakdown of any deductions.",
+      "originalSnippet": "The refundable security deposit of $1,800 will be returned within 21 days of move-out, less any documented damages.",
+      "suggestedQuestion": "Will the landlord provide an itemized list of any damages and deductions within the 21 days, or separately?",
+      "snippetVerified": true,
+      "references": [
+       {
+        "key": "non_refundable_deposit",
+        "title": "Non-refundable deposit",
+        "source": "Plain-language clause guide: Deposits"
+       }
+      ]
+     }
+    ],
+    "overallRiskNote": "This is a minimal lease agreement covering only rent amount, deposit, and governing law. It lacks detail on lease term, renewal, maintenance, landlord entry rights, early termination penalties, and other standard provisions. The main attention point is clarity around the security deposit deduction and return process, which is otherwise fairly tenant-friendly. The brevity of the document suggests either this is a partial agreement or key terms may be in a separate addendum or landlord handbook.",
+    "confidenceNote": "This document is very short and omits many standard lease provisions (term length, occupancy rules, maintenance responsibilities, entry and inspection rights, what constitutes documented damage, dispute resolution, etc.). The analysis is limited to the clauses present. A complete lease would typically include much more detail. If this is the full agreement, the reader should ask the landlord whether additional terms or conditions apply.",
+    "disclaimer": "This is an informational summary to help you understand what you are about to sign. It is not legal advice. Rental agreements are governed by state and local law, and California has detailed tenant protections. Before signing, have a qualified attorney or a local tenant rights organization review the full agreement, especially any items not shown here, to ensure your rights are protected."
+   },
+   "searchSeconds": 4.3,
+   "modelSeconds": 8.0
+  }
+ ]
+}

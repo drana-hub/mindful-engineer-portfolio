@@ -1,23 +1,7 @@
-/**
- * @typedef {Object} SkillGroup
- * @property {string} group
- * @property {string[]} items
- */
-
-/** @type {SkillGroup[]} */
+/** Only list what you can talk through in an interview. */
 export const skills = [
-  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python (learning)'] },
-  {
-    group: 'Backend',
-    items: ['Node.js', 'NestJS', 'Microservices', 'Event-driven architecture', 'GraphQL'],
-  },
-  { group: 'Frontend', items: ['Angular', 'React / Next.js'] },
-  { group: 'AWS', items: ['Lambda', 'API Gateway', 'EventBridge', 'DynamoDB', 'S3'] },
-  { group: 'Data & messaging', items: ['PostgreSQL', 'MongoDB', 'Redis', 'RabbitMQ'] },
-  { group: 'DevOps', items: ['Docker', 'Kubernetes', 'CI/CD', 'Terraform (learning)'] },
-  { group: 'Observability', items: ['New Relic', 'Elastic Kibana', 'Graylog'] },
-  {
-    group: 'AI engineering',
-    items: ['Claude API / LLM apps', 'RAG', 'Embeddings', 'Vector databases (pgvector)'],
-  },
+  { group: 'Backend', items: ['Node.js', 'NestJS', 'Express', 'REST APIs', 'Microservices', 'JWT', 'Server-Sent Events', 'WebSocket', 'Python', 'FastAPI'] },
+  { group: 'Frontend', items: ['Angular', 'TypeScript', 'RxJS', 'Module Federation', 'React', 'Next.js', 'Jest'] },
+  { group: 'Data and AI', items: ['MongoDB', 'SQL', 'Redis', 'RabbitMQ', 'RAG', 'pgvector', 'Cloudflare Workers AI', 'LLM evaluation'] },
+  { group: 'Cloud', items: ['AWS Lambda', 'API Gateway', 'EventBridge', 'S3', 'SES', 'ECS', 'Docker', 'Kubernetes', 'Jenkins'] },
 ]

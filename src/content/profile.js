@@ -1,33 +1,18 @@
 /**
- * @typedef {Object} ContactLink
- * @property {string} label   Visible label (e.g. "LinkedIn")
- * @property {string} href    URL or mailto:. Use [[PLACEHOLDER]] until known.
- * @property {string} handle  Short display handle (e.g. "@divyanshrana")
+ * Name, headline and contact links. Every detail here matches the resume.
  *
- * Links that still contain [[...]] are hidden on the live site.
+ * @typedef {{ label: string, href: string, handle: string }} ContactLink
  */
-
-/**
- * @typedef {Object} Profile
- * @property {string} name
- * @property {string} positioning   One-line headline statement.
- * @property {string} approach       The "mindful engineer" subtext.
- * @property {string} openToRoles    Quiet availability line.
- * @property {ContactLink[]} contacts
- */
-
-/** @type {Profile} */
 export const profile = {
   name: 'Divyansh Rana',
-  positioning:
-    'I build event-driven backend systems and AI applications with calm, deliberate precision.',
-  approach:
-    'A mindful approach to engineering: small, well-reasoned decisions that compound. Currently going deep on AI engineering — LLM applications, RAG, and embeddings.',
-  openToRoles: 'open to senior backend / ai engineering roles',
+  role: 'Senior software engineer',
+  headline:
+    'I build customer-facing products for multi-tenant platforms, and AI applications that show their sources.',
+  stack: 'Node.js, NestJS, Angular, TypeScript, MongoDB and AWS, for more than six years.',
+  /** @type {ContactLink[]} */
   contacts: [
-    { label: 'LinkedIn', href: '[[LINKEDIN_URL]]', handle: '[[LINKEDIN_HANDLE]]' },
+    { label: 'Email', href: 'mailto:divyansh.rana237@gmail.com', handle: 'divyansh.rana237@gmail.com' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/divyansh-rana-33b918169', handle: 'divyansh-rana' },
     { label: 'GitHub', href: 'https://github.com/drana-hub', handle: 'drana-hub' },
-    { label: 'Email', href: 'mailto:[[EMAIL]]', handle: '[[EMAIL]]' },
-    { label: 'Writing', href: '/writing', handle: 'mindful-engineer.in/writing' },
   ],
 }

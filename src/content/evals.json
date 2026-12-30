@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-30",
+  "embedding_model": "bge-m3",
+  "documents": 15,
+  "runs": 3,
+  "scored_documents": 45,
+  "planted_clauses": 90,
+  "true_positives": 84,
+  "false_positives": 1,
+  "false_negatives": 6,
+  "precision": 0.988,
+  "recall": 0.933,
+  "f1": 0.96,
+  "retrieval_found": 84,
+  "retrieval_recall": 0.933,
+  "judge_average": 4.64,
+  "judged_flags": 99,
+  "passed": true
+}
